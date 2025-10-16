@@ -1,0 +1,28 @@
+# Use official lightweight Python image
+FROM python:3.10-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy app files to container
+COPY . /app
+
+# Add link to your GitHub repo
+LABEL org.opencontainers.image.source="https://github.com/shankarwannalwad/hanmant-app"
+
+# Install Flask
+RUN pip install --no-cache-dir flask
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages
+RUN pip install --no-cache-dir edge-tts
+
+# Expose port 8080
+EXPOSE 8080
+
+# Run the application
+CMD ["python", "hanmant_app.py"]

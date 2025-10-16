@@ -1,17 +1,21 @@
-# Use official lightweight Python image
-FROM python:3.10-slim
+# Base image
+FROM python:3.12-slim
 
 # Set working directory
 WORKDIR /app
 
-# Copy app files to container
-COPY . /app
+# Copy files
+COPY requirements.txt .
+COPY hanmant_new_app.py .
 
-# Install Flask
-RUN pip install --no-cache-dir flask
+# Add link to your GitHub repo
+LABEL org.opencontainers.image.source="https://github.com/shankarwannalwad/hanmant-app"
 
-# Expose port 8080
-EXPOSE 8080
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Run the application
-CMD ["python", "hanmant.py"]
+# Expose port
+EXPOSE 5000
+
+# Start Flask
+CMD ["python", "hanmant_new_app.py"]
